@@ -8,23 +8,42 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/quaternion.hpp>
 
-glm::mat4 Transform::GetModelMatrix() const {
-    return this->modelMatrix;
-}
-
 void Transform::Translate(glm::vec3 translation) {
     position += translation;
 }
 
-void Transform::Update(float deltaTime) {
-    glm::mat4 matrix = glm::mat4(1.0f);
-    matrix = glm::scale(matrix, scale);
-    matrix = glm::rotate(matrix, glm::radians(rotation.x), glm::vec3(1, 0, 0));
-    matrix = glm::rotate(matrix, glm::radians(rotation.y), glm::vec3(0, 1, 0));
-    matrix = glm::rotate(matrix,  glm::radians(rotation.z), glm::vec3(0, 0, 1));
+void Transform::Rotate(glm::vec3 degrees) {
+    glm::quat delta = glm::quat(glm::radians(degrees));
+    rotation = glm::normalize(delta * rotation);
+}
 
-    matrix =
+void Transform::SetEulerAngles(const glm::vec3& degrees) {
+    rotation = glm::quat(glm::radians(degrees));    
+}
 
-    matrix = glm::translate(matrix, position);
-    modelMatrix = matrix;
+glm::vec3 Transform::GetEulerAngles() {
+    return glm::degrees(glm::eulerAngles(rotation));
+}
+
+glm::vec3 Transform::GetForward() {
+    return glm::normalize(rotation * glm::vec3(0.0f, 0.0f, -1.0f));
+}
+
+glm::vec3 Transform::GetLeft() {
+    return glm::normalize(rotation * glm::vec3(-1.0f, 0.0f, 0.0f));
+}
+
+glm::vec3 Transform::GetUp() {
+    return glm::normalize(rotation * glm::vec3(0.0f, 1.0f, 0.0f));
+}
+
+glm::mat4 Transform::GetModelMatrix() const {
+    return glm::translate(glm::mat4(1.0f), position)
+         * glm::mat4_cast(rotation)
+         * glm::scale(glm::mat4(1.0f), scale);
+}
+
+void Transform::Update(float /*deltaTime*/) {
+    rotation = glm::normalize(rotation);
+    modelMatrix = GetModelMatrix();
 }

@@ -7,5 +7,5 @@
 #include "Core/Transform.h"
 
 void MonkeyRotator::Update(float deltaTime) {
-    transform->rotation.y += deltaTime * 100.0f;
+    transform->Rotate(glm::vec3(0.0f, deltaTime * 100, 0.0f));
 }

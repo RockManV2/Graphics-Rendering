@@ -49,11 +49,14 @@ void Application::Run() {
         double currentTime = glfwGetTime();
         float deltaTime = (float) (currentTime - lastFrameTime);
         lastFrameTime = currentTime;
-
+        
+        glfwSetCursorPosCallback(renderWindow->glWindow, Input::CursorCallback);
+        glfwSetInputMode(renderWindow->glWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
         glfwPollEvents();
         Update(deltaTime);
         Render();
         glfwSwapBuffers(renderWindow->glWindow);
+        Input::EndOfFrame();
     }
 }
 

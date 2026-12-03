@@ -10,6 +10,8 @@ public:
     const char* GetName() override { return "Movement"; }
 
     void Update(float deltaTime) override;
+    float sensitivity = 0.1f;
+    float movementSpeed = 0.0f;
 };
 
 

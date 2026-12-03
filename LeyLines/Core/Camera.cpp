@@ -8,6 +8,7 @@
 #include <glm/fwd.hpp>
 #include <glm/ext/matrix_clip_space.hpp>
 #include <glm/ext/matrix_transform.hpp>
+#include <glm/gtc/quaternion.hpp>
 
 
 Camera* Camera::activeCam = nullptr;
@@ -17,10 +18,8 @@ Camera* Camera::GetActive() {
 }
 
 glm::mat4 Camera::GetViewMatrix() {
-    glm::mat4 cameraMatrix = glm::mat4(1.0f);
-    cameraMatrix = glm::translate(cameraMatrix, transform->position);
+    glm::mat4 cameraMatrix = glm::translate(glm::mat4(1.0f), transform->position)* glm::mat4_cast(transform->rotation);
     return glm::inverse(cameraMatrix);
-
 }
 
 glm::mat4 Camera::GetProjectionMatrix() {
