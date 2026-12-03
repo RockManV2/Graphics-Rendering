@@ -34,11 +34,13 @@ void Application::Init() {
     hierarchyWindow = new HierarchyWindow(editorContext);
     inspectorWindow = new InspectorWindow(editorContext);
     projectWindow = new ProjectWindow(editorContext);
+    consoleWindow = new ConsoleWindow(editorContext);
 
     editor->AddWindow(sceneWindow);
     editor->AddWindow(hierarchyWindow);
     editor->AddWindow(inspectorWindow);
     editor->AddWindow(projectWindow);
+    editor->AddWindow(consoleWindow);
 
     lastFrameTime = glfwGetTime();
 }
@@ -50,8 +52,8 @@ void Application::Run() {
         float deltaTime = (float) (currentTime - lastFrameTime);
         lastFrameTime = currentTime;
         
-        glfwSetCursorPosCallback(renderWindow->glWindow, Input::CursorCallback);
-        glfwSetInputMode(renderWindow->glWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
+        //glfwSetCursorPosCallback(renderWindow->glWindow, Input::CursorCallback);
+        //glfwSetInputMode(renderWindow->glWindow, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
         glfwPollEvents();
         Update(deltaTime);
         Render();

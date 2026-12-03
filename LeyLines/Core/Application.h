@@ -2,6 +2,7 @@
 #ifndef RAWENGINE_APPLICATION_H
 #define RAWENGINE_APPLICATION_H
 
+#include "Editor/ConsoleWindow.h"
 #include "Editor/Editor.h"
 #include "Editor/EditorContext.h"
 #include "Editor/HierarchyWindow.h"
@@ -36,6 +37,7 @@ private:
     SceneWindow* sceneWindow  = nullptr;
     InspectorWindow* inspectorWindow  = nullptr;
     ProjectWindow* projectWindow = nullptr;
+    ConsoleWindow* consoleWindow = nullptr;
 
     double lastFrameTime = 0.0;
 };

@@ -73,6 +73,8 @@ set(ENGINE_SOURCES
         LeyLines/Rendering/Light.h
         LeyLines/Editor/IInspectable.h
         main.cpp
+        LeyLines/Editor/ConsoleWindow.h
+        LeyLines/Editor/ConsoleWindow.cpp
 )
 
 add_executable(RawEngine main.cpp ${IMGUI_SOURCES} ${ENGINE_SOURCES})
